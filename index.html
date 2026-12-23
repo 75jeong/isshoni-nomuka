@@ -7,7 +7,7 @@
     <title>도쿄 외노자 잇쇼니노무카 🍻</title>
     <meta
       name="description"
-      content="도쿄에서 일하는 한국인들의 비정기 모임. 신오쿠보 일대 19:00~, 회비 1/n. 미리 등록해두면 열릴 때 스레드 DM으로 알려드려요."
+      content="도쿄에서 일하는 한국인들의 비정기 모임. 신오쿠보 일대 19:00~, 회비 1/n. 미리 신청하면 열릴 때 진호가 스레드 DM으로 알려드려요."
     />
     <!-- OGP (GitHub Pages 배포 주소 기준) -->
     <meta property="og:type" content="website" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="도쿄 외노자 잇쇼니노무카 🍻" />
     <meta
       property="og:description"
-      content="비정기 모임 · 신오쿠보 일대 19:00~ · 회비 1/n. 미리 등록하면 열릴 때 스레드 DM으로 알려드려요."
+      content="비정기 모임 · 신오쿠보 일대 19:00~ · 회비 1/n. 미리 신청하면 열릴 때 진호가 스레드 DM으로 알려드려요."
     />
     <meta property="og:url" content="https://75jeong.github.io/isshoni-nomuka/" />
     <meta property="og:image" content="https://75jeong.github.io/isshoni-nomuka/og.png" />
@@ -25,7 +25,7 @@
     <meta name="twitter:title" content="도쿄 외노자 잇쇼니노무카 🍻" />
     <meta
       name="twitter:description"
-      content="비정기 모임 · 신오쿠보 일대 19:00~ · 회비 1/n. 미리 등록하면 열릴 때 스레드 DM으로 알려드려요."
+      content="비정기 모임 · 신오쿠보 일대 19:00~ · 회비 1/n. 미리 신청하면 열릴 때 진호가 스레드 DM으로 알려드려요."
     />
     <meta name="twitter:image" content="https://75jeong.github.io/isshoni-nomuka/og.png" />
     <link
@@ -59,7 +59,7 @@
         -webkit-font-smoothing: antialiased;
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
-      button, input, textarea { font: inherit; }
+      button, input { font: inherit; }
       button { cursor: pointer; }
       .wrap { margin: 0 auto; width: 100%; max-width: 560px; }
 
@@ -174,34 +174,19 @@
         background: transparent; color: var(--text);
       }
       .cta-note { margin: 12px 0 0; font-size: 13px; line-height: 1.6; color: var(--dim); }
+      .btn-cta:disabled { opacity: 0.55; cursor: default; }
+      .done { margin-top: 32px; border-top: 1px solid var(--border); padding-top: 28px; }
+      .done[hidden] { display: none; }
+      .done .check {
+        width: 44px; height: 44px; border: 1px solid var(--amber); border-radius: 50%;
+        display: flex; align-items: center; justify-content: center; color: var(--amber);
+      }
+      .done h2 { margin: 16px 0 0; font-size: 24px; font-weight: 900; letter-spacing: -0.01em; outline: none; }
+      .done p { margin: 8px 0 0; font-size: 15px; line-height: 1.7; color: var(--dim); }
+      .done p strong { color: var(--text); }
+      .done .btn-outline { margin-top: 20px; }
       .notice { margin: 16px 0 0; font-size: 14px; font-weight: 700; color: var(--dim); }
       .notice[hidden] { display: none; }
-
-      /* 신청 완료 상태 */
-      .done { margin-top: 32px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 20px 0; }
-      .done[hidden] { display: none; }
-      .done h2 { margin: 0; font-size: 18px; font-weight: 900; }
-      .done h2 .check { color: var(--amber); margin-right: 8px; }
-      .done p { margin: 8px 0 0; font-size: 14px; line-height: 1.7; color: var(--dim); }
-      .done textarea {
-        width: 100%; margin-top: 14px;
-        border: 1px solid var(--border); border-radius: 4px;
-        background: rgba(255, 246, 232, 0.04); color: var(--text);
-        padding: 12px 14px; font-size: 14px; line-height: 1.65;
-        resize: none; outline: none;
-      }
-      .done .done-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
-      .done a.btn-profile {
-        display: inline-flex; align-items: center; min-height: 48px;
-        border-radius: 4px; padding: 0 18px;
-        background: var(--accent); color: var(--on-accent);
-        font-size: 15px; font-weight: 900; text-decoration: none;
-      }
-      .done .btn-again {
-        min-height: 48px; border: 0; background: transparent;
-        padding: 0 6px; font-size: 14px; font-weight: 700; color: var(--dim);
-        text-decoration: underline; text-underline-offset: 4px;
-      }
 
       footer {
         margin-top: 56px; border-top: 1px solid var(--border); padding-top: 16px;
@@ -228,12 +213,12 @@
       <main>
         <p class="lead">
           도쿄에서 일하는 한국인들, <strong>열 수 있을 때</strong> 신오쿠보에서 가볍게 한잔해요.
-          미리 등록해두면 열릴 때 알려드릴게요. 처음 와도 괜찮아요.
+          미리 신청해두면 열릴 때 알려드릴게요. 처음 와도 괜찮아요.
         </p>
 
-        <section class="notify" aria-label="사전 등록 안내">
+        <section class="notify" aria-label="사전 신청 안내">
           <h2>열리면 알려드릴게요</h2>
-          <p>날짜가 정해지면 등록한 분들께 먼저 공지해요.</p>
+          <p>날짜가 정해지면 신청한 분들께 진호가 스레드 DM으로 먼저 알려드려요.</p>
         </section>
 
         <dl class="info" aria-label="모임 정보">
@@ -251,13 +236,13 @@
           </div>
           <div class="row">
             <dt>신청</dt>
-            <dd><span class="v">사전 등록</span><span class="d">스레드 DM으로 신청하고 알림 받기</span></dd>
+            <dd><span class="v">사전 신청</span><span class="d">신청하면 열릴 때 진호가 스레드 DM으로 알려드려요</span></dd>
           </div>
         </dl>
 
-        <form class="register" id="register-form" novalidate aria-label="사전 등록">
+        <form class="register" id="register-form" novalidate aria-label="사전 신청">
           <p class="intro">
-            이름과 스레드 아이디를 남기면 모임이 열릴 때 스레드 DM으로 알려드려요.
+            이름과 스레드 아이디를 남기고 신청하면, 모임이 열릴 때 진호가 스레드 DM으로 알려드려요.
           </p>
           <div class="fields">
             <div>
@@ -312,7 +297,7 @@
           <p class="field-error" id="field-error" role="alert" hidden></p>
 
           <div class="cta-row">
-            <button type="submit" class="btn-cta">열리면 알려주세요</button>
+            <button type="submit" class="btn-cta" id="submit-btn">신청하기</button>
             <button
               type="button"
               class="btn-share"
@@ -338,31 +323,22 @@
             </button>
           </div>
           <p class="cta-note">
-            버튼을 누르면 신청 문구가 복사되고 주최자 진호(@jinho.tokyo)의 스레드 프로필이
-            열려요. DM에 붙여넣어 보내면 등록 완료예요.
+            신청하면 모임이 열릴 때 진호가 스레드 DM으로 알려드릴게요.
           </p>
         </form>
 
-        <section class="done" id="done" hidden aria-label="신청 안내">
-          <h2><span class="check" aria-hidden="true">✓</span><span id="done-title">신청 문구를 복사했어요</span></h2>
-          <p>
-            열린 스레드 프로필에서 메시지(DM)를 눌러 아래 문구를 붙여넣어 보내주세요. 보내면
-            등록 완료, 모임이 열릴 때 DM으로 알려드릴게요.
-          </p>
-          <textarea id="dm-message" rows="4" readonly aria-label="복사된 신청 문구"></textarea>
-          <div class="done-actions">
-            <a
-              class="btn-profile"
-              href="https://www.threads.net/@jinho.tokyo"
-              target="_blank"
-              rel="noreferrer"
-            >
-              진호 스레드 프로필 열기
-            </a>
-            <button type="button" class="btn-outline" id="recopy-btn">문구 다시 복사</button>
-            <button type="button" class="btn-again" id="again-btn">처음부터 다시</button>
+        <section class="done" id="done" hidden aria-label="신청 완료">
+          <div class="check" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
           </div>
+          <h2 id="done-title" tabindex="-1">신청 완료</h2>
+          <p id="done-detail"></p>
+          <p>열리면 DM으로 알려드릴게요. 그때 봐요 🍻</p>
+          <button type="button" class="btn-outline" id="done-share-btn">이 페이지 링크 공유하기</button>
         </section>
+
 
         <p class="notice" id="notice" role="status" hidden></p>
 
@@ -376,7 +352,8 @@
     <script>
       (function () {
         var PAGE_URL = "https://75jeong.github.io/isshoni-nomuka/";
-        var PROFILE_URL = "https://www.threads.net/@jinho.tokyo";
+        var SCRIPT_URL =
+          "https://script.google.com/macros/s/AKfycbzMFgrHQQIOhr02FDBjy-gwsocMw60MnEGZofVzLwTiLJLKljt-q8-l7_y-dYeS2CJu/exec";
 
         var form = document.getElementById("register-form");
         var nameInput = document.getElementById("reg-name");
@@ -385,11 +362,13 @@
         var help = document.getElementById("threads-help");
         var fieldError = document.getElementById("field-error");
         var shareBtn = document.getElementById("share-btn");
+        var submitBtn = document.getElementById("submit-btn");
         var done = document.getElementById("done");
-        var dmMessage = document.getElementById("dm-message");
-        var recopyBtn = document.getElementById("recopy-btn");
-        var againBtn = document.getElementById("again-btn");
+        var doneTitle = document.getElementById("done-title");
+        var doneDetail = document.getElementById("done-detail");
+        var doneShareBtn = document.getElementById("done-share-btn");
         var notice = document.getElementById("notice");
+        var submitting = false;
 
         function showNotice(text) {
           notice.textContent = text;
@@ -444,7 +423,7 @@
             return;
           }
           if (!threadsInput.value.trim()) {
-            showError("스레드 아이디를 입력해주세요. 모임이 열릴 때 DM으로 알려드릴 때 써요.");
+            showError("스레드 아이디를 입력해주세요. 모임이 열릴 때 진호가 DM으로 알려드릴 때 써요.");
             threadsInput.focus();
             return;
           }
@@ -455,49 +434,37 @@
             return;
           }
           showError("");
+          if (submitting) return;
+          submitting = true;
+          submitBtn.disabled = true;
+          submitBtn.textContent = "신청 중…";
 
-          var message =
-            "안녕하세요, 잇쇼니노무카 사전 등록 신청해요 🍻\n" +
-            "이름: " + name + "\n" +
-            "스레드: @" + handle + "\n" +
-            "모임 열리면 DM으로 알려주세요!";
-
-          dmMessage.value = message;
-          // 팝업 차단을 피하려고 클릭 핸들러 안에서 바로 프로필을 연다.
-          window.open(PROFILE_URL, "_blank", "noopener");
-          copyText(message).then(
-            function () {},
+          // Apps Script 웹앱으로 바로 제출해요. 응답은 구글 시트에 쌓여요.
+          var body = new URLSearchParams();
+          body.set("name", name);
+          body.set("threads", handle);
+          fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: body }).then(
             function () {
-              document.getElementById("done-title").textContent = "신청 문구를 준비했어요";
-              showNotice("자동 복사가 안 됐어요. 아래 문구를 길게 눌러 복사해주세요.");
-              dmMessage.focus();
-              dmMessage.select();
-            }
-          );
-          form.hidden = true;
-          done.hidden = false;
-          done.scrollIntoView({ behavior: "smooth", block: "center" });
-        });
-
-        recopyBtn.addEventListener("click", function () {
-          copyText(dmMessage.value).then(
-            function () { showNotice("문구를 다시 복사했어요."); },
+              form.hidden = true;
+              doneDetail.innerHTML =
+                "<strong></strong>님, <strong></strong>로 신청했어요.";
+              var strongs = doneDetail.querySelectorAll("strong");
+              strongs[0].textContent = name;
+              strongs[1].textContent = "@" + handle;
+              done.hidden = false;
+              done.scrollIntoView({ behavior: "smooth", block: "center" });
+              doneTitle.focus({ preventScroll: true });
+            },
             function () {
-              showNotice("자동 복사가 안 됐어요. 문구를 길게 눌러 복사해주세요.");
-              dmMessage.focus();
-              dmMessage.select();
+              submitting = false;
+              submitBtn.disabled = false;
+              submitBtn.textContent = "신청하기";
+              showError("신청에 실패했어요. 연결을 확인하고 다시 눌러주세요.");
             }
           );
         });
 
-        againBtn.addEventListener("click", function () {
-          done.hidden = true;
-          form.hidden = false;
-          showNotice("");
-          nameInput.focus();
-        });
-
-        shareBtn.addEventListener("click", function () {
+        function onShare() {
           showNotice("");
           if (navigator.share) {
             navigator
@@ -509,7 +476,9 @@
           } else {
             copyLink();
           }
-        });
+        }
+        shareBtn.addEventListener("click", onShare);
+        doneShareBtn.addEventListener("click", onShare);
 
         function copyLink() {
           copyText(PAGE_URL).then(
